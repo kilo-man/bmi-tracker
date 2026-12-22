@@ -6,7 +6,8 @@ export default function BmiForm({ onSave }: { onSave: (entry: Entry) => void }) 
   const [weightKg, setWeightKg] = useState("");
   const height = Number(heightCm);
   const weight = Number(weightKg);
-  const bmi = height > 0 && weight > 0 ? weight / (height / 100) ** 2 : null;
+  const heightInvalid = heightCm !== "" && (height < 50 || height > 250);
+  const bmi = !heightInvalid && height > 0 && weight > 0 ? weight / (height / 100) ** 2 : null;
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -26,6 +27,11 @@ export default function BmiForm({ onSave }: { onSave: (entry: Entry) => void }) 
       <label>Height (cm)
         <input type="number" min="0" step="any" value={heightCm} onChange={(e) => setHeightCm(e.target.value)} />
       </label>
+      {heightInvalid && (
+        <p role="alert" style={{ color : "crimson"}}>
+         Enter height in centimeters, e.g. 183 
+        </p>
+      )}
       <label>Weight (kg)
         <input type="number" min="0" step="any" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} />
       </label>
