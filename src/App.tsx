@@ -17,7 +17,7 @@ export default function App() {
   return (
     <main>
     <header className="app-header">
-      <img src="bmi.jpg" alt="BMI Tracker Logo" width={64} height={64} />
+      <img src={`${import.meta.env.BASE_URL}bmi.jpg`} alt="BMI Tracker Logo" width={64} height={64} />
       <h1>BMI Tracker</h1>
     </header>
       <BmiForm onSave={addEntry} />
